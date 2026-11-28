@@ -48,9 +48,11 @@
                 <div class="post-card__meta">Par {{ $post->author->full_name }} · {{ $post->published_at?->format('d/m/Y H:i') }}</div>
                 <div>{!! nl2br(e($post->body)) !!}</div>
                 @if($post->images->isNotEmpty())
-                    <div class="post-images">
+                    <div class="post-images {{ $post->images->count() === 1 ? 'post-images--single' : '' }}">
                         @foreach($post->images as $image)
-                            <img src="{{ Storage::disk('public')->url($image->thumbnail_path ?: $image->path) }}" alt="Image du post {{ $post->title }}" loading="lazy">
+                            <button class="post-image-btn" type="button" data-lightbox-src="{{ Storage::disk('public')->url($image->path) }}" aria-label="Agrandir l'image du post">
+                                <img src="{{ Storage::disk('public')->url($image->path) }}" alt="Image du post {{ $post->title }}" loading="lazy">
+                            </button>
                         @endforeach
                     </div>
                 @endif

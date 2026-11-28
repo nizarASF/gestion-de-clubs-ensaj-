@@ -5,10 +5,13 @@
     <div class="page-head"><h1>Notifications</h1></div>
     <div class="stack">
         @forelse($notifications as $notification)
-            <a class="card @if($notification->read_at) @else alert--success @endif" href="{{ route('notifications.read', $notification->id) }}">
-                <strong>{{ $notification->data['message'] ?? 'Notification' }}</strong>
-                <div class="muted">{{ $notification->created_at?->format('d/m/Y H:i') }} @if($notification->read_at) · Lue @endif</div>
-            </a>
+            <form method="POST" action="{{ route('notifications.read', $notification->id) }}">
+                @csrf
+                <button type="submit" class="card @if(!$notification->read_at) alert--success @endif" style="width:100%; text-align:left; cursor:pointer; font:inherit;">
+                    <strong>{{ $notification->data['message'] ?? 'Notification' }}</strong>
+                    <div class="muted">{{ $notification->created_at?->format('d/m/Y H:i') }} @if($notification->read_at) · Lue @endif</div>
+                </button>
+            </form>
         @empty
             <div class="empty-state">Aucune notification pour le moment.</div>
         @endforelse

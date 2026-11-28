@@ -5,13 +5,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>@yield('title', 'Ensaj Clubs')</title>
-    <link rel="icon" href="{{ asset('images/club-default.svg') }}" type="image/svg+xml">
+    <link rel="icon" href="{{ asset('images/favicon.png') }}" type="image/png">
     <link rel="stylesheet" href="{{ asset('css/app.css') }}">
 </head>
 <body>
 <header class="site-header">
     <div class="header-inner">
-        <a class="brand" href="{{ route('home') }}">Ensaj<span class="brand-dot">Clubs</span></a>
+        <a class="brand" href="{{ route('home') }}" style="display:flex; align-items:center; gap:8px;">
+        <img src="{{ asset('images/favicon.png') }}" alt="Ensaj Clubs" style="height:36px; width:auto;">
+        <span>Ensaj<span class="brand-dot">Clubs</span></span>
+        </a>
         <button class="nav-toggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false">☰</button>
         <nav class="site-nav" aria-label="Navigation principale">
             <ul>
@@ -58,7 +61,7 @@
 </main>
 
 <footer class="site-footer">
-    <div>Ensaj Clubs — Projet universitaire de développement web · <a href="{{ route('home') }}">Accueil</a></div>
+    <div>Ensaj Clubs — Projet encadre par Mme LAZER · <a href="{{ route('home') }}">Accueil</a></div>
 </footer>
 
 <script src="{{ asset('js/app.js') }}" defer></script>

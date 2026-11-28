@@ -30,8 +30,8 @@ class ImageService
     private function encode(mixed $image): string
     {
         return function_exists('imagewebp')
-            ? (string) $image->toWebp(80)
-            : (string) $image->toJpeg(80);
+            ? (string) $image->toWebp(88)
+            : (string) $image->toJpeg(88);
     }
 
     /**

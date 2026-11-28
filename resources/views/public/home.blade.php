@@ -3,10 +3,21 @@
 @section('content')
     <x-breadcrumb :items="[['label' => 'Accueil']]" />
     <section class="hero">
-        <h1>Welcome to Ensaj Clubs</h1>
-        <p>Découvrez les 11 clubs de l'ENSAJ, leurs actualités, leurs équipes et leur galerie.</p>
+        <div class="hero__content">
+            <span class="hero__badge">🎓 ENSA El Jadida</span>
+            <h1>Welcome to <span class="hero__accent">Ensaj Clubs</span></h1>
+            
+            <div class="hero__actions">
+                <a href="#nos-clubs" class="btn hero__btn-primary">Découvrir les clubs</a>
+                @guest
+                    <a href="{{ route('register') }}" class="btn hero__btn-ghost">Créer un compte étudiant</a>
+                @endguest
+            </div>
+        </div>
+
     </section>
-    <div class="section-head"><h2>Nos clubs</h2><span class="muted">{{ $clubs->count() }} clubs actifs</span></div>
+
+    <div id="nos-clubs" class="section-head"><h2>Nos clubs</h2><span class="muted">{{ $clubs->count() }} clubs actifs</span></div>
     <div class="grid grid-cards">
         @forelse($clubs as $club)
             <x-club-card :club="$club" />

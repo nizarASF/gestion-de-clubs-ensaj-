@@ -66,9 +66,11 @@
                 <div class="post-card__meta">Par <?php echo e($post->author->full_name); ?> · <?php echo e($post->published_at?->format('d/m/Y H:i')); ?></div>
                 <div><?php echo nl2br(e($post->body)); ?></div>
                 <?php if($post->images->isNotEmpty()): ?>
-                    <div class="post-images">
+                    <div class="post-images <?php echo e($post->images->count() === 1 ? 'post-images--single' : ''); ?>">
                         <?php $__currentLoopData = $post->images; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $image): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
-                            <img src="<?php echo e(Storage::disk('public')->url($image->thumbnail_path ?: $image->path)); ?>" alt="Image du post <?php echo e($post->title); ?>" loading="lazy">
+                            <button class="post-image-btn" type="button" data-lightbox-src="<?php echo e(Storage::disk('public')->url($image->path)); ?>" aria-label="Agrandir l'image du post">
+                                <img src="<?php echo e(Storage::disk('public')->url($image->path)); ?>" alt="Image du post <?php echo e($post->title); ?>" loading="lazy">
+                            </button>
                         <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
                     </div>
                 <?php endif; ?>

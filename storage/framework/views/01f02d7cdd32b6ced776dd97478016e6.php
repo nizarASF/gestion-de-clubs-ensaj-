@@ -21,10 +21,21 @@
 <?php unset($__componentOriginale19f62b34dfe0bfdf95075badcb45bc2); ?>
 <?php endif; ?>
     <section class="hero">
-        <h1>Welcome to Ensaj Clubs</h1>
-        <p>Découvrez les 11 clubs de l'ENSAJ, leurs actualités, leurs équipes et leur galerie.</p>
+        <div class="hero__content">
+            <span class="hero__badge">🎓 ENSA El Jadida</span>
+            <h1>Welcome to <span class="hero__accent">Ensaj Clubs</span></h1>
+            
+            <div class="hero__actions">
+                <a href="#nos-clubs" class="btn hero__btn-primary">Découvrir les clubs</a>
+                <?php if(auth()->guard()->guest()): ?>
+                    <a href="<?php echo e(route('register')); ?>" class="btn hero__btn-ghost">Créer un compte étudiant</a>
+                <?php endif; ?>
+            </div>
+        </div>
+
     </section>
-    <div class="section-head"><h2>Nos clubs</h2><span class="muted"><?php echo e($clubs->count()); ?> clubs actifs</span></div>
+
+    <div id="nos-clubs" class="section-head"><h2>Nos clubs</h2><span class="muted"><?php echo e($clubs->count()); ?> clubs actifs</span></div>
     <div class="grid grid-cards">
         <?php $__empty_1 = true; $__currentLoopData = $clubs; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $club): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); $__empty_1 = false; ?>
             <?php if (isset($component)) { $__componentOriginald497b09b672a0c513e6751c6e216429f = $component; } ?>
