@@ -27,6 +27,9 @@ class DashboardController extends Controller
             'mediaRejected' => $club->media()->where('status', Status::Rejected->value)->count(),
             'teamPending' => $club->teamMembers()->where('status', Status::Pending->value)->count(),
             'unread' => $user->unreadMessagesCount(),
+            'eventsPending' => $club->events()->where('status', Status::Pending->value)->count(),
+            'membershipsPending' => $club->memberships()->where('status', Status::Pending->value)->count(),
+            'membersCount' => $club->memberships()->where('status', Status::Approved->value)->count(),
         ]);
     }
 }

@@ -74,6 +74,17 @@ class User extends Authenticatable
         return $this->hasMany(Message::class, 'author_id');
     }
 
+    public function memberships(): HasMany
+    {
+        return $this->hasMany(ClubMembership::class);
+    }
+
+    /** Un membre du bureau gère le club ; un étudiant peut seulement y adhérer. */
+    public function managesClub(?Club $club): bool
+    {
+        return $club !== null && $this->isClubMember() && $this->club_id === $club->id;
+    }
+
     public function isBde(): bool
     {
         return $this->role === Role::Bde;

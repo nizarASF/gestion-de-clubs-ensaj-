@@ -40,6 +40,16 @@ class Post extends Model
         return $this->hasMany(PostImage::class)->orderBy('sort_order');
     }
 
+    public function likes(): HasMany
+    {
+        return $this->hasMany(PostLike::class);
+    }
+
+    public function comments(): HasMany
+    {
+        return $this->hasMany(Comment::class)->oldest();
+    }
+
     public function scopeApproved(Builder $q): Builder
     {
         // Les requêtes SQL attendent la valeur brute de l'enum, pas l'objet PHP.

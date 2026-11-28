@@ -13,6 +13,7 @@ class DatabaseSeeder extends Seeder
             ClubSeeder::class,
             UserSeeder::class,
             DemoContentSeeder::class,
+            ExtraDemoSeeder::class,
         ]);
     }
 }
