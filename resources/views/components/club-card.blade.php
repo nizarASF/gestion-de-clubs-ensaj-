@@ -1,4 +1,4 @@
-@props(['club'])
+{{-- Ensaj Clubs — Composant · Carte club --}}@props(['club'])
 <a class="club-card" href="{{ route('clubs.show', $club) }}">
     @if($club->logo_path)
         <img class="club-card__logo" src="{{ Storage::disk('public')->url($club->logo_path) }}" alt="Logo de {{ $club->name }}">

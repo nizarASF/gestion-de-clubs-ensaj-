@@ -1,4 +1,4 @@
-@if ($paginator->hasPages())
+{{-- Ensaj Clubs — Pagination --}}@if ($paginator->hasPages())
     <nav class="pagination" aria-label="Pagination">
         @if ($paginator->onFirstPage())
             <span class="pagination__link pagination__link--disabled" aria-disabled="true">‹ Précédent</span>

@@ -1,4 +1,4 @@
-@extends('layouts.app')
+{{-- Ensaj Clubs — Conversations · Contact --}}@extends('layouts.app')
 @section('title', 'Contacter ' . $club->name . ' — Ensaj Clubs')
 @section('content')
     <x-breadcrumb :items="[['label' => 'Accueil', 'url' => route('home')], ['label' => $club->name, 'url' => route('clubs.show', $club)], ['label' => 'Contacter le club']]" />

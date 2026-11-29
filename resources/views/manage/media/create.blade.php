@@ -1,4 +1,4 @@
-@extends('layouts.app')
+{{-- Ensaj Clubs — Gestion · Media · Création --}}@extends('layouts.app')
 @section('title', 'Ajouter un média — Ensaj Clubs')
 @section('content')
     <x-breadcrumb :items="[['label' => 'Accueil', 'url' => route('home')], ['label' => 'Espace membre', 'url' => route('manage.dashboard')], ['label' => 'Médias', 'url' => route('manage.media.index')], ['label' => 'Ajouter']]" />

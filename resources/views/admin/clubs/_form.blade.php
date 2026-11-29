@@ -1,4 +1,4 @@
-<div class="form-row">
+{{-- Ensaj Clubs — Administration · Clubs · Formulaire --}}<div class="form-row">
     <label for="name">Nom du club</label>
     <input id="name" type="text" name="name" value="{{ old('name', $club->name) }}" required maxlength="100">
     @error('name')<p class="form-error">{{ $message }}</p>@enderror

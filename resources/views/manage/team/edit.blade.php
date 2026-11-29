@@ -1,4 +1,4 @@
-@extends('layouts.app')
+{{-- Ensaj Clubs — Gestion · Team · Modification --}}@extends('layouts.app')
 @section('title', 'Modifier la fiche — Ensaj Clubs')
 @section('content')
     <x-breadcrumb :items="[['label' => 'Accueil', 'url' => route('home')], ['label' => 'Espace membre', 'url' => route('manage.dashboard')], ['label' => 'Fiches du bureau', 'url' => route('manage.team.index')], ['label' => 'Modifier']]" />

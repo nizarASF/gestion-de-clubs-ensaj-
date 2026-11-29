@@ -1,4 +1,4 @@
-@extends('layouts.app')
+{{-- Ensaj Clubs — Administration · Clubs · Création --}}@extends('layouts.app')
 @section('title', 'Nouveau club — Ensaj Clubs')
 @section('content')
     <x-breadcrumb :items="[['label' => 'Accueil', 'url' => route('home')], ['label' => 'Administration', 'url' => route('admin.dashboard')], ['label' => 'Clubs', 'url' => route('admin.clubs.index')], ['label' => 'Nouveau club']]" />

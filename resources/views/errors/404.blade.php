@@ -1,4 +1,4 @@
-@extends('layouts.app')
+{{-- Ensaj Clubs — Erreur · Page introuvable --}}@extends('layouts.app')
 @section('title', 'Page introuvable — Ensaj Clubs')
 @section('content')
     <x-breadcrumb :items="[['label' => 'Accueil', 'url' => route('home')], ['label' => 'Page introuvable']]" />

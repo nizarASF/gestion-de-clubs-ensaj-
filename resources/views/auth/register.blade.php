@@ -1,4 +1,4 @@
-@extends('layouts.app')
+{{-- Ensaj Clubs — Authentification · Inscription --}}@extends('layouts.app')
 @section('title', "S'inscrire — Ensaj Clubs")
 @section('content')
     <x-breadcrumb :items="[['label' => 'Accueil', 'url' => route('home')], ['label' => 'Inscription']]" />

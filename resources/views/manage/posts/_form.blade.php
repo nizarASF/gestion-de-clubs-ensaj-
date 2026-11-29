@@ -1,4 +1,4 @@
-<div class="form-row">
+{{-- Ensaj Clubs — Gestion · Posts · Formulaire --}}<div class="form-row">
     <label for="title">Titre</label>
     <input id="title" type="text" name="title" value="{{ old('title', $post->title) }}" required maxlength="200">
     @error('title')<p class="form-error">{{ $message }}</p>@enderror

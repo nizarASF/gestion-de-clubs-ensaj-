@@ -1,4 +1,4 @@
-@props(['name', 'photo' => null, 'small' => false])
+{{-- Ensaj Clubs — Composant · Initiales --}}@props(['name', 'photo' => null, 'small' => false])
 @php
     $words = preg_split('/\s+/u', trim((string) $name));
     $initials = mb_strtoupper(mb_substr($words[0] ?? '', 0, 1) . (isset($words[1]) ? mb_substr($words[1], 0, 1) : ''));

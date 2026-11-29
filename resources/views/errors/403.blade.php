@@ -1,4 +1,4 @@
-@extends('layouts.app')
+{{-- Ensaj Clubs — Erreur · Accès refusé --}}@extends('layouts.app')
 @section('title', 'Accès refusé — Ensaj Clubs')
 @section('content')
     <x-breadcrumb :items="[['label' => 'Accueil', 'url' => route('home')], ['label' => 'Accès refusé']]" />

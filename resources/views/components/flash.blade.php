@@ -1,4 +1,4 @@
-@if(session('status'))
+{{-- Ensaj Clubs — Composant · Messages flash --}}@if(session('status'))
     <div class="alert alert--success" role="status">
         <button class="alert-dismiss" type="button" data-dismiss-alert aria-label="Fermer">×</button>
         {{ session('status') }}
