@@ -161,7 +161,7 @@ database/
 public/
   css/app.css       toute la charte (variables :root)
   js/               app.js, chat.js, gallery.js, team-year.js, upload-preview.js
-  images/           club-default.svg
+  images/           club-default.svg, favicon.png
 resources/views/
   layouts/, components/, auth/, profile/, public/, conversations/,
   manage/, admin/, notifications/, errors/

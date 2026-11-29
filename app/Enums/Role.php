@@ -2,7 +2,7 @@
 
 namespace App\Enums;
 
-/** Rôles possibles d'un compte (voir section 2 du ROADMAP). */
+/** Rôles possibles d'un compte. */
 enum Role: string
 {
     case Student = 'student';
