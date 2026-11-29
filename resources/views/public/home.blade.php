@@ -17,15 +17,6 @@
 
     </section>
 
-    @if($events->isNotEmpty())
-        <section class="section" style="margin-top: 0;">
-            <div class="section-head"><h2>Prochains événements</h2><a href="{{ route('events.index') }}">Voir l'agenda complet →</a></div>
-            <div class="grid grid-events">
-                @foreach($events as $event)<x-event-card :event="$event" />@endforeach
-            </div>
-        </section>
-    @endif
-
     <div id="nos-clubs" class="section-head"><h2>Nos clubs</h2><span class="muted">{{ $clubs->count() }} clubs actifs</span></div>
     <div class="grid grid-cards">
         @forelse($clubs as $club)

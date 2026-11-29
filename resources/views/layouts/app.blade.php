@@ -18,31 +18,22 @@
         <button class="nav-toggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false">☰</button>
         <nav class="site-nav" aria-label="Navigation principale">
             <ul>
-                <li>
-                    <form class="nav-search" method="GET" action="{{ route('search') }}" role="search">
-                        <input type="search" name="q" value="{{ request()->routeIs('search') ? request('q') : '' }}" placeholder="Rechercher…" aria-label="Rechercher un club, un post ou un événement" maxlength="100">
-                    </form>
-                </li>
                 <li><a class="nav-link" href="{{ route('home') }}">Accueil</a></li>
-                <li><a class="nav-link" href="{{ route('events.index') }}">Agenda</a></li>
                 @guest
                     <li><a class="nav-link" href="{{ route('login') }}">Se connecter</a></li>
                     <li><a class="nav-link" href="{{ route('register') }}">S'inscrire</a></li>
                 @endguest
                 @auth
-                    @unless(Auth::user()->isBde())
-                        <li><a class="nav-link" href="{{ route('memberships.index') }}">Mes clubs</a></li>
-                    @endunless
                     <li><a class="nav-link" href="{{ route('profile.edit') }}"><span class="user-chip">{{ Auth::user()->full_name }}</span></a></li>
                     <li>
-                        <a class="nav-link" href="{{ route('notifications.index') }}" aria-label="Notifications" title="Notifications">
-                            <span class="nav-icon">🔔</span><span class="nav-label">Notifications</span>
+                        <a class="nav-link" href="{{ route('notifications.index') }}" aria-label="Notifications">
+                            <span class="nav-icon">🔔</span><span>Notifications</span>
                             @if(($unreadNotificationsCount ?? 0) > 0)<span class="nav-count">{{ $unreadNotificationsCount }}</span>@endif
                         </a>
                     </li>
                     <li>
-                        <a class="nav-link" href="{{ route('conversations.index') }}" aria-label="Messages" title="Messages">
-                            <span class="nav-icon">✉️</span><span class="nav-label">Messages</span>
+                        <a class="nav-link" href="{{ route('conversations.index') }}" aria-label="Messages">
+                            <span class="nav-icon">✉️</span><span>Messages</span>
                             @if(($unreadMessagesCount ?? 0) > 0)<span class="nav-count">{{ $unreadMessagesCount }}</span>@endif
                         </a>
                     </li>

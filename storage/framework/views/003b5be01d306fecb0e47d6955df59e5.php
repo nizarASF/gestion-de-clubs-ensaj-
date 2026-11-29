@@ -34,7 +34,7 @@
     </div>
     <div class="section row">
         <a class="btn" href="<?php echo e(route('manage.posts.create')); ?>">Nouveau post</a>
-        <a class="btn" href="<?php echo e(route('manage.team.create')); ?>">Proposer une fiche</a>
+        <a class="btn" href="<?php echo e(route('manage.team.create')); ?>">Ajouter un membre de bureau</a>
         <a class="btn" href="<?php echo e(route('manage.media.create')); ?>">Ajouter un média</a>
         <a class="btn btn--secondary" href="<?php echo e(route('conversations.index')); ?>">Boîte du club</a>
     </div>

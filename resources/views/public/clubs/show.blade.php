@@ -16,59 +16,7 @@
             </div>
         </div>
         <div class="mt-2">{!! nl2br(e($club->description)) !!}</div>
-        <div class="membership-box">
-            <span class="badge badge--info">👥 {{ $membersCount }} adhérent{{ $membersCount > 1 ? 's' : '' }}</span>
-            @guest
-                <a class="btn btn--small" href="{{ route('login') }}">Se connecter pour rejoindre le club</a>
-            @endguest
-            @auth
-                @if(Auth::user()->managesClub($club))
-                    <a class="btn btn--small btn--secondary" href="{{ route('manage.memberships.index') }}">Gérer les adhésions</a>
-                @elseif(! Auth::user()->isBde())
-                    @if($membership && $membership->status === \App\Enums\Status::Approved)
-                        <span class="badge badge--approved">✔ Vous êtes adhérent</span>
-                        <form method="POST" action="{{ route('memberships.destroy', $club) }}" onsubmit="return confirm('Quitter ce club ?');">
-                            @csrf @method('DELETE')
-                            <button class="btn btn--small btn--secondary" type="submit">Quitter le club</button>
-                        </form>
-                    @elseif($membership && $membership->status === \App\Enums\Status::Pending)
-                        <span class="badge badge--pending">Demande en attente</span>
-                        <form method="POST" action="{{ route('memberships.destroy', $club) }}">
-                            @csrf @method('DELETE')
-                            <button class="btn btn--small btn--secondary" type="submit">Annuler ma demande</button>
-                        </form>
-                    @else
-                        @if($membership && $membership->status === \App\Enums\Status::Rejected)
-                            <span class="badge badge--rejected">Demande refusée{{ $membership->rejection_reason ? ' : ' . $membership->rejection_reason : '' }}</span>
-                        @endif
-                        <details class="join-details">
-                            <summary class="btn btn--small btn--accent">Rejoindre le club</summary>
-                            <form method="POST" action="{{ route('memberships.store', $club) }}" class="form-grid mt-1">
-                                @csrf
-                                <div class="form-row">
-                                    <label for="motivation">Pourquoi voulez-vous rejoindre {{ $club->name }} ? (facultatif)</label>
-                                    <textarea id="motivation" name="motivation" maxlength="1000" style="min-height: 80px;">{{ old('motivation') }}</textarea>
-                                    @error('motivation')<p class="form-error">{{ $message }}</p>@enderror
-                                </div>
-                                <div><button class="btn btn--small" type="submit">Envoyer ma demande</button></div>
-                            </form>
-                        </details>
-                    @endif
-                @endif
-            @endauth
-        </div>
     </section>
-
-    @if($events->isNotEmpty())
-        <section class="section" id="evenements">
-            <div class="section-head"><h2>Prochains événements</h2><a href="{{ route('events.index') }}">Voir tout l'agenda →</a></div>
-            <div class="grid grid-events">
-                @foreach($events as $event)
-                    <x-event-card :event="$event" :show-club="false" />
-                @endforeach
-            </div>
-        </section>
-    @endif
 
     @if($media->isNotEmpty())
         <section class="section" id="galerie">
@@ -95,7 +43,7 @@
     <section class="section" id="posts">
         <div class="section-head"><h2>Actualités</h2></div>
         @forelse($posts as $post)
-            <article class="post-card" id="post-{{ $post->id }}">
+            <article class="post-card">
                 <h3>{{ $post->title }}</h3>
                 <div class="post-card__meta">Par {{ $post->author->full_name }} · {{ $post->published_at?->format('d/m/Y H:i') }}</div>
                 <div>{!! nl2br(e($post->body)) !!}</div>
@@ -108,7 +56,6 @@
                         @endforeach
                     </div>
                 @endif
-                @include('public.clubs._post-interactions', ['post' => $post])
             </article>
         @empty
             <div class="empty-state">Aucune actualité publiée pour ce club.</div>

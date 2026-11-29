@@ -3,7 +3,6 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use App\Models\Event;
 use App\Models\Media;
 use App\Models\Post;
 use App\Models\TeamMember;
@@ -19,7 +18,6 @@ class DashboardController extends Controller
                 'post' => Post::pending()->count(),
                 'team' => TeamMember::pending()->count(),
                 'media' => Media::pending()->count(),
-                'event' => Event::pending()->count(),
             ],
         ]);
     }

@@ -7,7 +7,7 @@
     <nav class="tabs" aria-label="Onglets de modération">
         @foreach($tabs as $key => $label)
             <a class="@if($tab === $key) is-active @endif" href="{{ route('admin.moderation', ['tab' => $key]) }}">
-                {{ \Illuminate\Support\Str::ucfirst($label) }} <span class="badge badge--pending">{{ $counts[$key] }}</span>
+                {{ ucfirst($label) }} <span class="badge badge--pending">{{ $counts[$key] }}</span>
             </a>
         @endforeach
     </nav>
@@ -19,7 +19,6 @@
                 'post' => $item->title . ' (' . $item->club->name . ')',
                 'team' => $item->name . ' — ' . $item->position . ' (' . $item->club->name . ')',
                 'media' => ($item->title ?: $item->type->label()) . ' (' . $item->club->name . ')',
-                'event' => $item->title . ' — ' . $item->starts_at->format('d/m/Y H:i') . ', ' . $item->location . ' (' . $item->club->name . ')',
             };
         @endphp
         <div class="card" style="margin-bottom: .75rem;">
@@ -27,7 +26,6 @@
                 <div>
                     <strong>{{ $name }}</strong>
                     <div class="muted">Proposé le {{ $item->created_at?->format('d/m/Y H:i') }}</div>
-                    @if($tab === 'event')<p class="mt-1" style="margin-bottom:0;">{{ \Illuminate\Support\Str::limit($item->description, 300) }}</p>@endif
                 </div>
                 <x-status-badge :status="$item->status" />
             </div>

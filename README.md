@@ -171,23 +171,3 @@ Dockerfile          image PHP 8.2 + Apache + extensions
 docker-compose.yml  app (port 8000) + MariaDB 10.11
 docker/             entrypoint.sh et php.ini (.dockerignore à la racine)
 ```
-
----
-
-## 7. Nouvelles fonctionnalités
-
-| Fonctionnalité | Où la trouver | Règles |
-|---|---|---|
-| **Événements** | Menu **Agenda** (`/events`), page d'un club, accueil. Membre : **Espace membre → Nouvel événement**. | Un événement est créé en `pending` et apparaît après validation du BDE (**Modération → Événement**). Un événement refusé puis modifié repasse en attente. |
-| **Likes et commentaires** | Sous chaque post publié, sur la page du club. | Réservé aux comptes connectés, uniquement sur les posts validés. Un like par personne (cliquer à nouveau retire le like). L'auteur du post reçoit une notification. Un commentaire peut être supprimé par son auteur, un membre du club ou le BDE. |
-| **Recherche** | Champ « Rechercher… » dans le menu (`/search?q=...`). | Cherche dans les clubs actifs, les posts validés et les événements validés (2 caractères minimum). |
-| **Adhésion à un club** | Bouton **Rejoindre le club** sur la page d'un club ; menu **Mes clubs**. Membre : **Espace membre → Adhésions**. | Les membres du club acceptent ou refusent (motif facultatif) ; l'étudiant est notifié. Une demande refusée peut être renvoyée. Le BDE ne peut pas adhérer. |
-
-Données de démonstration ajoutées (`database/seeders/ExtraDemoSeeder.php`) : 10 posts répartis sur 8 clubs, 6 événements (dont 1 en attente), des likes, des commentaires et 2 adhésions pour `etudiant@ensaj.test` (adhérent d'AIS, demande en attente chez Hackademy).
-
-Pour ajouter ces données à une base existante sans rien effacer :
-
-```bash
-php artisan migrate
-php artisan db:seed --class=ExtraDemoSeeder
-```
